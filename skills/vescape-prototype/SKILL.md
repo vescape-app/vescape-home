@@ -95,7 +95,9 @@ It fails on a missing icon or file, and warns about remote URLs and pages over 2
 
 ## 4. Check it yourself
 
-Render it and look at the picture before the user does. With the `vescape-assets` skill:
+Render it and look at the picture before the user does. In T3 Code: `html_preview` with `path`
+(`html` arg capped 512 KB). Deeper states: copy with appended click script + animations off.
+Elsewhere, with the `vescape-assets` skill:
 
 ```bash
 bun <vescape-assets>/scripts/html-to-png.ts prototype.html check.png 880
@@ -109,8 +111,14 @@ nothing may have missed its target, so confirm the state really changed.
 
 ## 5. Show it and let the user choose
 
-Show the page in the conversation if your host can render HTML there. Otherwise give the
-absolute file path. Then say, briefly:
+Always show it in the thread with `html_render` (T3 Code), never only a path or a screenshot.
+Frame 728 px wide (~360 phone): wider page, e.g. phones side by side → embed copy, main screen
+first full size, rest below (`zoom` ok), picker and tools `position: relative` on top.
+
+Always host the full page (not the embed copy) with `vescape-assets` (`/assets/prototypes`) and
+give the URL. Each revision = new upload; give newest only.
+
+Then say, briefly:
 
 - what each version is good at and what it costs,
 - which one you would pick and why, based on how the screen is used,
@@ -125,8 +133,7 @@ the other one" means reuse that exact component, not something similar.
 Only when the user asks to put it in an issue or PR:
 
 1. Render a PNG and look at it: it becomes public.
-2. Upload the PNG, and the HTML if a clickable page is wanted, with the `vescape-assets`
-   skill. Never use a third-party HTML host or a gist without asking first and naming it.
+2. Upload the PNG and the HTML with the `vescape-assets` skill; link the PNG to the page. Never use a third-party HTML host or a gist without asking first and naming it.
 3. Add the linked picture to the issue, and write the decision as text as well: placement,
    order, states kept or removed, components shared, files involved. An implementer must be
    able to work without opening the prototype.
