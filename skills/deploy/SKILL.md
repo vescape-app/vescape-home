@@ -2,7 +2,7 @@
 name: deploy
 description: Inspect changes across all Vescape repositories, run a shipping recap and pre-flight safety audit (migrations, Postgres backup, Railway env vars, bucket CORS, CI), and deploy server/admin/web to production on Railway. Use when the user invokes `/deploy` or asks to merge and deploy a feature or `dev` to production.
 requires:
-  bins: ["git", "gh", "railway", "curl"]
+  bins: ['git', 'gh', 'railway', 'curl']
 ---
 
 # Deploy Vescape
@@ -13,11 +13,11 @@ Coordinate cross-repo merges and Railway production deploys across `vescape-serv
 
 All three repos use **`dev`** as the default integration branch (`feature → dev`):
 
-| Repo | PR target | Production deploy | Notes |
-| --- | --- | --- | --- |
-| `../vescape-server` | `dev` | `dev → main` (Railway `API` & `Admin`) | Migrations run automatically on `API` boot |
-| `../vescape-web` | `dev` | `dev → main` (Railway `Web`) | Deploy **after** `vescape-server` when new API routes are used |
-| `../vescape` | `dev` | **Never merged to `main` here** | Mobile production releases use `bun run release` (`docs/release.md`) |
+| Repo                | PR target | Production deploy                      | Notes                                                                          |
+| ------------------- | --------- | -------------------------------------- | ------------------------------------------------------------------------------ |
+| `../vescape-server` | `dev`     | `dev → main` (Railway `API` & `Admin`) | Migrations run automatically on `API` boot                                     |
+| `../vescape-web`    | `dev`     | `dev → main` (Railway `Web`)           | Deploy **after** `vescape-server` when new API routes are used                 |
+| `../vescape`        | `dev`     | **Not deployed here**                  | App releases are separate — just remind the user not to forget the app release |
 
 ## 1. Detect mode and scope
 
@@ -29,7 +29,7 @@ Check the current branch and status across all three sibling repos (`../vescape`
   - Also check `origin/main..origin/dev` in `vescape-server` and `vescape-web`: if unrelated commits are already sitting on `dev`, call them out explicitly because merging `dev → main` ships them too.
 - **`dev` mode** (invoked on `dev` or `main`):
   - Inspect `origin/main..origin/dev` in `vescape-server` and `vescape-web`.
-  - For `vescape`, optionally show the unreleased delta since the latest GitHub release (`gh api repos/vescape-app/vescape/releases/latest --jq .tag_name`) for context only — never merge `vescape` into `main`.
+  - Do not deploy or release `vescape` (the mobile app); just check whether `vescape` has unreleased changes since its latest GitHub release (`gh api repos/vescape-app/vescape/releases/latest --jq .tag_name`) so you can remind the user not to forget the app release.
 
 If nothing is ahead of production in any deployable repo, report that and stop.
 
@@ -48,10 +48,12 @@ Include a short warning if any participating repo has dirty local edits that are
 Run all checks below before asking for confirmation. **Never print secret values.**
 
 ### A. CI checks
+
 - Run `gh pr checks` on every open PR to be merged.
 - Refuse to merge red checks. If checks are still running, tell the user which jobs are pending (use PR watch tools when available instead of polling loops).
 
 ### B. Database migrations & backup trigger (`vescape-server`)
+
 - Inspect new or changed files under `src/db/migrations/` compared to `origin/main`.
 - Classify each migration:
   - **Additive (safe)**: `CREATE TABLE`, `ADD COLUMN ... DEFAULT` / nullable, `CREATE INDEX CONCURRENTLY`, new check constraints on empty tables.
@@ -59,6 +61,7 @@ Run all checks below before asking for confirmation. **Never print secret values
 - If **any fragile migration** is present (or the user asks for a backup), plan an **on-demand Postgres backup** on Railway (`pg-backup` service → `Backups` bucket) **before** merging `vescape-server` to `main`.
 
 ### C. Environment variables parity
+
 - Diff `.env.example` (in `vescape-server`, `vescape-server/admin`, and `vescape-web`) against `origin/main` to spot newly added variables.
 - Compare variable **names only** against live Railway services (never print values):
   ```bash
@@ -69,7 +72,9 @@ Run all checks below before asking for confirmation. **Never print secret values
 - Flag any missing required variable on `API`, `Admin`, or `Web` (use `--skip-deploys` when setting vars ahead of a merge so each service deploys once).
 
 ### D. Infra, bucket, and wire compatibility
+
 Check the diff for:
+
 - **S3 / `Files` bucket rules**: new browser direct-upload origins/methods (verify `GetBucketCors` / apply `PutBucketCors` if needed).
 - **`CORS_ORIGINS`**, **Clerk webhooks**, **new Internal API key scopes** (`ADR-0020`), or **`Dockerfile` / `railway.json`** changes.
 - **Mobile backwards compatibility**: if a server wire change could break installed app versions, flag whether `config/appStatus.ts` needs a minimum-version update.
@@ -106,8 +111,9 @@ Once approved, execute strictly in this order:
    - Merge `origin/dev` into `main` and push `origin main`.
    - Confirm Railway `Web` deployment reaches `SUCCESS`.
    - Smoke-check `https://vescape.app` and any new routes (`200`).
-6. **Merge `vescape` PR to `dev` (feature mode only)**:
-   - Merge the `vescape` PR into `dev` once CI is green. **Never merge `vescape` `dev → main`** (use `bun run release` for mobile releases).
+6. **Merge `vescape` PR to `dev` (feature mode only, never release the app)**:
+   - If a companion `vescape` PR is part of the feature and its CI is green, merge it into `dev`.
+   - **Never release the mobile app or merge `vescape` `dev → main`** — only remind the user at the end not to forget about the app release.
 
 ## 6. Failure & rollback
 
@@ -118,4 +124,4 @@ Once approved, execute strictly in this order:
 ## 7. Wrap up
 
 - Leave local checkouts clean on `dev` (pulled up to date with `origin/dev`).
-- List any manual post-deploy actions (e.g., issuing a new Internal API key in Admin Panel, closing tracking GitHub spec issues, cutting a mobile release with `bun run release`).
+- List any manual post-deploy actions (e.g., issuing a new Internal API key in Admin Panel, closing tracking GitHub spec issues) and remind the user not to forget about the mobile app release if `vescape` has unreleased changes.

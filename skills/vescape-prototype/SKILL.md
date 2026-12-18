@@ -2,7 +2,7 @@
 name: vescape-prototype
 description: Prototype Vescape UI as a clickable, self-contained HTML page before writing product code, with the app's real fonts, icons and colors and a picker for flipping between versions. Use when the user asks to prototype, mock up, sketch, or explore options for a screen, component or layout, wants to see a UI change before it is built, or wants a design attached to an issue.
 requires:
-  bins: ["bun"]
+  bins: ['bun']
 ---
 
 # Vescape Prototype
@@ -26,11 +26,11 @@ prototype answers one question: what should this look like and how should it beh
 
 ## 1. Pick the size of the job
 
-| Request | Build |
-| --- | --- |
-| The user already described the layout | That one version, no picker |
+| Request                                             | Build                                               |
+| --------------------------------------------------- | --------------------------------------------------- |
+| The user already described the layout               | That one version, no picker                         |
 | One part is undecided ("where does the button go?") | The whole screen, with 2 or 3 versions of that part |
-| Open question ("how should this look?") | 3 different directions in the picker, 5 at most |
+| Open question ("how should this look?")             | 3 different directions in the picker, 5 at most     |
 
 Use HTML for layout, hierarchy, copy, states and simple interactions. Use a development
 route in the app instead when the question is about gestures, haptics, Skia or map
@@ -48,11 +48,11 @@ before switching.
   that drops a state has to say so.
 - The design rules and tokens:
 
-| Surface | Rules | Tokens | Icons |
-| --- | --- | --- | --- |
-| Mobile app | `../vescape/docs/design.md` | `../vescape/src/constants/theme.ts` | Phosphor, `duotone` |
-| Website | `../vescape-web/docs/DESIGN.md` | CSS in the page or component | Phosphor, `duotone` |
-| Admin Panel | `admin-ui` skill in `vescape-server` | `admin/src/theme.stylex.ts` | as used there |
+| Surface     | Rules                                | Tokens                              | Icons               |
+| ----------- | ------------------------------------ | ----------------------------------- | ------------------- |
+| Mobile app  | `../vescape/docs/design.md`          | `../vescape/src/constants/theme.ts` | Phosphor, `duotone` |
+| Website     | `../vescape-web/docs/DESIGN.md`      | CSS in the page or component        | Phosphor, `duotone` |
+| Admin Panel | `admin-ui` skill in `vescape-server` | `admin/src/theme.stylex.ts`         | as used there       |
 
 Screenshots from a phone are usually 2x to 3x. Divide by the real width ratio to get
 layout pixels, or better, read the value in the code.
@@ -65,12 +65,12 @@ the token file, because tokens change.
 
 The template uses shorthand that `scripts/bundle.ts` replaces with inlined content:
 
-| Shorthand | Becomes |
-| --- | --- |
+| Shorthand                                                              | Becomes                                       |
+| ---------------------------------------------------------------------- | --------------------------------------------- |
 | `<i data-icon="DiscordLogo" data-size="20" data-weight="duotone"></i>` | Inline Phosphor SVG in the current text color |
-| `<i data-svg="app:assets/logo/Vescape-text.svg"></i>` | That SVG, inline |
-| `<img src="photo.png">` | `data:` URL |
-| `url(app:assets/fonts/Raleway-700.ttf)` in CSS | `data:` URL |
+| `<i data-svg="app:assets/logo/Vescape-text.svg"></i>`                  | That SVG, inline                              |
+| `<img src="photo.png">`                                                | `data:` URL                                   |
+| `url(app:assets/fonts/Raleway-700.ttf)` in CSS                         | `data:` URL                                   |
 
 `app:` means the root of the `vescape` checkout; other paths are relative to the source
 file. Icon names have no `Icon` suffix: `DiscordLogoIcon` is `DiscordLogo`.
