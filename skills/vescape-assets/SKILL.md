@@ -2,8 +2,8 @@
 name: vescape-assets
 description: Upload, link, and delete Hosted Assets (images, clickable HTML prototypes, and files such as APKs or zips up to 1 GB) on the Vescape server, and render HTML to PNG via the Internal API key. Use when the user wants to host an image, wants to send someone an APK, zip or other file, wants an HTML prototype in an issue or PR, needs a permanent public URL for a screenshot, logo, diagram, or changelog graphic, or asks to put a file "on the server" / "somewhere I can link it" — and when cleaning up an asset that is no longer needed.
 requires:
-  bins: ["curl"]
-  env: ["VESCAPE_INTERNAL_API_KEY"]
+  bins: ['curl']
+  env: ['VESCAPE_INTERNAL_API_KEY']
 ---
 
 # Vescape Hosted Assets
@@ -132,10 +132,10 @@ Characters other than letters, digits, `.`, `_` and `-` become `-` in the name.
 The URL is a plain image — usable in `<img>`, Markdown, a README, a PR body.
 Optional query parameters:
 
-| Parameter | Values | Default |
-| --- | --- | --- |
-| `format` | `webp`, `jpeg`, `png` | `webp` |
-| `width` | 64, 128, 256, 512, 1024, 1600, 2048, 4096 | full size |
+| Parameter | Values                                    | Default   |
+| --------- | ----------------------------------------- | --------- |
+| `format`  | `webp`, `jpeg`, `png`                     | `webp`    |
+| `width`   | 64, 128, 256, 512, 1024, 1600, 2048, 4096 | full size |
 
 ```text
 https://api.vescape.app/assets/internal/<id>?width=512
@@ -173,25 +173,25 @@ Worth knowing so you can set expectations rather than re-checking:
 
 ## Constraints
 
-| Limit | Value |
-| --- | --- |
-| Encoded upload size | 50 MiB |
-| Decoded pixels | 50 MP |
-| Formats in | JPEG, PNG, WebP |
+| Limit               | Value           |
+| ------------------- | --------------- |
+| Encoded upload size | 50 MiB          |
+| Decoded pixels      | 50 MP           |
+| Formats in          | JPEG, PNG, WebP |
 
 These limits are for images. As images: no HEIC, AVIF, SVG, GIF, or video. Convert first if the user hands you one —
 `sips -s format png in.heic --out out.png` on macOS.
 
 ## Errors
 
-| Status | Meaning | Do |
-| --- | --- | --- |
-| `400` | Bad ID, bad transform value, or undecodable bytes | Fix the request |
-| `401` | Key missing or wrong | Check the variable is exported; do not retry blindly |
-| `404` | No such asset, or deleted | Report it |
-| `413` | Over 50 MiB or over 50 MP | Downscale first |
-| `415` | Decodable, but not JPEG/PNG/WebP | Convert first |
-| `503` | Storage unreachable | Transient — retry |
+| Status | Meaning                                           | Do                                                   |
+| ------ | ------------------------------------------------- | ---------------------------------------------------- |
+| `400`  | Bad ID, bad transform value, or undecodable bytes | Fix the request                                      |
+| `401`  | Key missing or wrong                              | Check the variable is exported; do not retry blindly |
+| `404`  | No such asset, or deleted                         | Report it                                            |
+| `413`  | Over 50 MiB or over 50 MP                         | Downscale first                                      |
+| `415`  | Decodable, but not JPEG/PNG/WebP                  | Convert first                                        |
+| `503`  | Storage unreachable                               | Transient — retry                                    |
 
 ## Privacy
 

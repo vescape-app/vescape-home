@@ -3,6 +3,26 @@ import { Buffer } from 'node:buffer'
 const MAX_HTML_BYTES = 2 * 1024 * 1024
 const UUID_V4 = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/
 
+async function readTitle(html: string): Promise<string> {
+  let title = ''
+  let readFirstTitle = false
+  await new HTMLRewriter()
+    .on('head > title', {
+      text(chunk) {
+        if (readFirstTitle) return
+        title += chunk.text
+        readFirstTitle = chunk.lastInTextNode
+      },
+    })
+    .transform(new Response(html))
+    .text()
+  return title.trim()
+}
+
+function escapeAttribute(value: string): string {
+  return value.replaceAll('"', '&quot;').replaceAll('<', '&lt;').replaceAll('>', '&gt;')
+}
+
 async function main() {
   const [pagePath, imagePath, id = crypto.randomUUID()] = Bun.argv.slice(2)
   if (!pagePath || !imagePath) {
@@ -28,25 +48,8 @@ async function main() {
   const html = new TextDecoder('utf-8', { fatal: true }).decode(await page.bytes())
   if (!/^\s*<!doctype html[\s>]/i.test(html)) throw new Error('Start the page with <!doctype html>')
 
-  let hasHead = false
-  let title = ''
-  let readTitle = false
-  await new HTMLRewriter()
-    .on('head', {
-      element: () => {
-        hasHead = true
-      },
-    })
-    .on('head > title', {
-      text(chunk) {
-        if (readTitle) return
-        title += chunk.text
-        readTitle = chunk.lastInTextNode
-      },
-    })
-    .transform(new Response(html))
-    .text()
-  if (!hasHead || !title.trim()) throw new Error('Add a <title> inside the page’s <head>')
+  const title = await readTitle(html)
+  if (!title) throw new Error('Add a <title> inside the page’s <head>')
 
   async function upload(group: string, file: Blob, name: string) {
     const body = new FormData()
@@ -71,12 +74,9 @@ async function main() {
     const imageUrl = new URL(preview.url)
     imageUrl.searchParams.set('format', 'jpeg')
     const prototypeUrl = new URL(`/assets/prototypes/${id}`, imageUrl)
-    // The title text from HTMLRewriter still contains its original character references.
-    // Preserve those and escape characters that can change the attribute markup.
-    const escape = (value: string) =>
-      value.replaceAll('"', '&quot;').replaceAll('<', '&lt;').replaceAll('>', '&gt;')
     const properties = {
-      'og:title': title.trim(),
+      // HTMLRewriter supplies the title with its original character references.
+      'og:title': title,
       'og:type': 'website',
       'og:url': prototypeUrl.href,
       'og:image': imageUrl.href.replaceAll('&', '&amp;'),
@@ -85,7 +85,10 @@ async function main() {
       'og:image:height': String(preview.height),
     }
     const tags = Object.entries(properties)
-      .map(([property, content]) => `<meta property="${property}" content="${escape(content)}">`)
+      .map(
+        ([property, content]) =>
+          `<meta property="${property}" content="${escapeAttribute(content)}">`,
+      )
       .join('\n')
     const replace = [...Object.keys(properties), 'og:image:url', 'og:image:secure_url']
       .map((property) => `head meta[property="${property}"], head meta[name="${property}"]`)
@@ -114,7 +117,7 @@ async function main() {
     console.log(JSON.stringify({ id, url: prototype.url, imageUrl: imageUrl.href }))
   } catch (error) {
     const reason = error instanceof Error ? error.message : String(error)
-    throw new Error(`${reason}. To retry this upload, use ID ${id}.`)
+    throw new Error(`${reason}. To retry this upload, use ID ${id}.`, { cause: error })
   }
 }
 
