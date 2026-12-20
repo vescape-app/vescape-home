@@ -9,8 +9,8 @@ All three Vescape repos live as siblings under the same workspace directory:
 | Repo | Path | Role | Domain glossary |
 | --- | --- | --- | --- |
 | **vescape** | `../vescape` | Mobile app (React Native / Expo, native iOS & Android `vescape-core`, Wear OS / watchOS) | `../vescape/GLOSSARY.md` (source of truth for shared domain terms) |
-| **vescape-server** | `../vescape-server` | Backend API, Postgres sync, Group Ride WebSocket relay, Admin Panel | `../vescape-server/GLOSSARY.md` |
-| **vescape-web** | `../vescape-web` | Marketing site, public Group Ride map, `/updates` release notes (TanStack Start) | `../vescape-web/GLOSSARY.md` (if present) |
+| **vescape-server** | `../vescape-server` | Backend API, Postgres sync, Ride Together WebSocket relay, Admin Panel | `../vescape-server/GLOSSARY.md` |
+| **vescape-web** | `../vescape-web` | Marketing site, public Ride Together map, `/updates` release notes (TanStack Start) | `../vescape-web/GLOSSARY.md` (if present) |
 
 When work touches shared behavior, wire contracts, feature design, or domain language:
 
