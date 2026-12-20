@@ -72,7 +72,21 @@ not pages from elsewhere: its scripts still run on this machine.
 
 ## HTML prototypes
 
-Upload one HTML file and get a URL that opens it as a clickable page:
+Render a screenshot and check it before publishing. The screenshot will be public and
+visible when the link is shared. Put the prototype’s name in its HTML `<title>`.
+
+```bash
+bun <this-skill>/scripts/html-to-png.ts page.html preview.png 1200 630
+bun <this-skill>/scripts/upload-prototype.ts page.html preview.png
+```
+
+The publisher returns `id`, `url` and `imageUrl`. Share `url` to open the interactive
+page and give chat apps the title and screenshot through Open Graph tags. The publisher
+embeds the tags during upload, so publish a new copy to add a preview to an older link.
+To retry a failed upload, pass the reported ID as the third argument.
+To remove both published assets, delete `/assets/prototypes/<id>` and `/assets/internal/<id>`.
+
+For HTML that already includes its own preview metadata, upload the file directly:
 
 ```bash
 curl -s -X POST "$VESCAPE_API_URL/assets/prototypes" \
@@ -88,8 +102,8 @@ request on `/assets/prototypes/<id>`.
   network, so remote files do not load.
 - The page runs sandboxed: cookies, `localStorage`, forms and popups are blocked, and
   `srcdoc` iframes can only talk through `postMessage`.
-- For an issue or PR, upload a PNG as well and link it to the page:
-  `[![Prototype](<image url>)](<prototype url>)`.
+- For an issue or PR, reuse the publisher’s `imageUrl` in a linked image:
+  `[![Prototype](<imageUrl>)](<url>)`.
 - A `404` with the body `Not found` on upload means this server version does not have
   prototypes yet. Tell the user; do not fall back to a third-party HTML host.
 
