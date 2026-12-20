@@ -1,4 +1,4 @@
-import { Buffer } from 'node:buffer'
+import { argv } from 'bun'
 
 const MAX_HTML_BYTES = 2 * 1024 * 1024
 const UUID_V4 = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/
@@ -24,7 +24,7 @@ function escapeAttribute(value: string): string {
 }
 
 async function main() {
-  const [pagePath, imagePath, id = crypto.randomUUID()] = Bun.argv.slice(2)
+  const [pagePath, imagePath, id = crypto.randomUUID()] = argv.slice(2)
   if (!pagePath || !imagePath) {
     throw new Error('Usage: bun upload-prototype.ts <page.html> <preview.png> [uuid-v4]')
   }
@@ -106,14 +106,13 @@ async function main() {
       })
       .transform(new Response(html))
       .text()
-    if (Buffer.byteLength(preparedHtml) > MAX_HTML_BYTES) {
+    const prototypeFile = new Blob([preparedHtml], { type: 'text/html' })
+    if (prototypeFile.size > MAX_HTML_BYTES) {
       throw new Error('The prototype with preview metadata exceeds 2 MiB')
     }
-    const prototype = (await upload(
-      'prototypes',
-      new Blob([preparedHtml], { type: 'text/html' }),
-      'prototype.html',
-    )) as { url: string }
+    const prototype = (await upload('prototypes', prototypeFile, 'prototype.html')) as {
+      url: string
+    }
     console.log(JSON.stringify({ id, url: prototype.url, imageUrl: imageUrl.href }))
   } catch (error) {
     const reason = error instanceof Error ? error.message : String(error)
