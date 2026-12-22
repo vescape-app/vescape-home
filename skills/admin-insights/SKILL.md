@@ -9,10 +9,10 @@ requires:
 
 Two read-only sources, on two hosts:
 
-| Question                                     | Endpoint                                                              | Scope                                      |
-| -------------------------------------------- | --------------------------------------------------------------------- | ------------------------------------------ |
-| What do Riders in general use, change or hit | `GET $VESCAPE_ADMIN_URL/api/internal/insights`                        | `insights:read`                            |
-| Which Accounts have synced                   | `GET $VESCAPE_API_URL/api/internal/sync/accounts`                     | `sync:read`                                |
+| Question                                     | Endpoint                                                               | Scope                                      |
+| -------------------------------------------- | ---------------------------------------------------------------------- | ------------------------------------------ |
+| What do Riders in general use, change or hit | `GET $VESCAPE_ADMIN_URL/api/internal/insights`                         | `insights:read`                            |
+| Which Accounts have synced                   | `GET $VESCAPE_API_URL/api/internal/sync/accounts`                      | `sync:read`                                |
 | What did one Account sync                    | `GET $VESCAPE_API_URL/api/internal/sync/accounts/<account-id>/<table>` | `sync:read`, or `sync-location:read` below |
 
 Start with Insights: it answers most questions without opening anybody's data. The same totals are on the Admin Panel's `/insights` page.
