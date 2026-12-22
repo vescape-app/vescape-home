@@ -191,7 +191,7 @@ These limits are for images. As images: no HEIC, AVIF, SVG, GIF, or video. Conve
 | `404`  | No such asset, or deleted                         | Report it                                            |
 | `413`  | Over 50 MiB or over 50 MP                         | Downscale first                                      |
 | `415`  | Decodable, but not JPEG/PNG/WebP                  | Convert first                                        |
-| `503`  | Storage unreachable                               | Transient: retry                                    |
+| `503`  | Storage unreachable                               | Transient: retry                                     |
 
 ## Privacy
 

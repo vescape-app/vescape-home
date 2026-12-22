@@ -96,11 +96,11 @@ name it when they answer. This skill does not hardcode a reviewer.
 
 Ask once, before the first agent. Never assume: each review is a full extra CLI run.
 
-| Mode       | What happens                                                                      | When it fits                                                                                                                |
-| ---------- | --------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------- |
+| Mode       | What happens                                                                      | When it fits                                                                                                               |
+| ---------- | --------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------- |
 | `per-task` | each subagent gets its own diff reviewed, applies findings, then closes           | schema migrations, query layer, anything that can corrupt backed-up data: findings land while the author still has context |
-| `at-end`   | no subagent reviews; one review over the whole branch diff after the queue drains | cheaper, catches cross-ticket interaction, but fixes land without the implementing agent's context                          |
-| `none`     | no cross-agent review at all                                                      | throwaway or trivial queues                                                                                                 |
+| `at-end`   | no subagent reviews; one review over the whole branch diff after the queue drains | cheaper, catches cross-ticket interaction, but fixes land without the implementing agent's context                         |
+| `none`     | no cross-agent review at all                                                      | throwaway or trivial queues                                                                                                |
 
 Default suggestion: `per-task` when any ticket is `complexity:high` or carries a high-hazard
 area label (`area:native`, `area:db`, `area:sync`, `area:auth`), else `at-end`.

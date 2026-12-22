@@ -13,10 +13,10 @@ Coordinate cross-repo merges and Railway production deploys across `vescape-serv
 
 All three repos use **`dev`** as the default integration branch (`feature → dev`):
 
-| Repo                | PR target | Production deploy                      | Notes                                                                          |
-| ------------------- | --------- | -------------------------------------- | ------------------------------------------------------------------------------ |
-| `../vescape-server` | `dev`     | `dev → main` (Railway `API` & `Admin`) | Migrations run automatically on `API` boot                                     |
-| `../vescape-web`    | `dev`     | `dev → main` (Railway `Web`)           | Deploy **after** `vescape-server` when new API routes are used                 |
+| Repo                | PR target | Production deploy                      | Notes                                                                         |
+| ------------------- | --------- | -------------------------------------- | ----------------------------------------------------------------------------- |
+| `../vescape-server` | `dev`     | `dev → main` (Railway `API` & `Admin`) | Migrations run automatically on `API` boot                                    |
+| `../vescape-web`    | `dev`     | `dev → main` (Railway `Web`)           | Deploy **after** `vescape-server` when new API routes are used                |
 | `../vescape`        | `dev`     | **Not deployed here**                  | App releases are separate, just remind the user not to forget the app release |
 
 ## 1. Detect mode and scope

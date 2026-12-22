@@ -75,7 +75,6 @@ async function main() {
     imageUrl.searchParams.set('format', 'jpeg')
     const prototypeUrl = new URL(`/assets/prototypes/${id}`, imageUrl)
     const properties = {
-      // HTMLRewriter supplies the title with its original character references.
       'og:title': title,
       'og:type': 'website',
       'og:url': prototypeUrl.href,
