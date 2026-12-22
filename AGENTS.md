@@ -23,11 +23,12 @@ When work touches shared behavior, wire contracts, feature design, or domain lan
 
 - **Always use Bun**: `bun run sync`, `bun run sync:check`.
 - **Edit shared skills here**, never directly in a target repo's `.agents/skills/` copy.
-- **Sync to sibling repos**:
-  - `bun run sync`: copies every skill in `skills/` into `../vescape/.agents/skills/`, `../vescape-server/.agents/skills/`, and `../vescape-web/.agents/skills/`.
+- **Auto-sync via GitHub Actions**: pushing changes under `skills/` to `vescape-home` `main` triggers `.github/workflows/sync-skills.yml` (`vescape-bot[bot]`), which syncs and pushes `.agents/skills/` to `dev` in `vescape`, `vescape-server`, and `vescape-web` without touching local checkouts.
+- **Local sync (optional)**:
+  - `bun run sync`: copies every skill in `skills/` into `../vescape/.agents/skills/`, `../vescape-server/.agents/skills/`, and `../vescape-web/.agents/skills/` (also updates local `vescape-home/.agents/skills/` symlinks).
   - `bun run sync -- --target vescape-server,vescape-web`: sync specific repos only.
   - `bun run sync:check`: dry-run drift check (exits non-zero if any managed skill differs).
-- **Always commit and push after syncing**: `vescape-home` first, then the synced `.agents/skills/` changes in each updated sibling repo. A sync is not done until every commit is pushed. When to skip a sibling and how to handle a rejected push: `skills/update-skills/SKILL.md` § 4.
+- **Always push `vescape-home` after editing skills** so the auto-sync workflow runs. Do not manually commit synced copies in local sibling repos unless you ran `bun run sync` locally on a clean `dev` checkout.
 - **Repo-specific skills are never touched** by `sync` (`admin-ui`, `code-review`, `e2e`, `expo-module`, `wear`, `tdd`, `codebase-design`, `handoff`, etc. stay owned by their respective repos).
 - **Shared skills must stay repo-agnostic**: keep repo-specific conventions (area labels, starting directories, architecture rules, verification commands) in each repo's `AGENTS.md` and `docs/agents/issue-tracker.md`.
 - **Unified terminology**: all three repos use **spec** (`[Spec][<Area>]`) and **ticket** (`[<Area>] <n> - ...`).
