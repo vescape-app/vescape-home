@@ -1,6 +1,6 @@
 ---
 name: pr
-description: Create a branch, commit, push, and open/update a PR on GitHub from the current working tree. Works with or without a ticket — just needs changes and a prompt. Use when user invokes `/pr`, `/pr "title"`, says "open a PR", "push and create PR", or wants to ship current work to GitHub.
+description: Open or update a GitHub PR (branch, commit, push, title, body, labels). Use before running `gh pr create` / `gh pr edit`, when opening or updating a pull request, or for `/pr`.
 ---
 
 # PR
