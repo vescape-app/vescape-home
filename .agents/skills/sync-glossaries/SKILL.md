@@ -11,9 +11,9 @@ Audit `GLOSSARY.md` across all three Vescape repositories without merging them i
 
 Read all existing glossaries from the workspace siblings:
 
-1. `../vescape/GLOSSARY.md` — **canonical source of truth for shared domain terms**
-2. `../vescape-server/GLOSSARY.md` — backend/sync/relay/admin terms + shared term alignment
-3. `../vescape-web/GLOSSARY.md` — web/map/marketing terms (may not exist yet; skip cleanly if absent)
+1. `../vescape/GLOSSARY.md`: **canonical source of truth for shared domain terms**
+2. `../vescape-server/GLOSSARY.md`: backend/sync/relay/admin terms + shared term alignment
+3. `../vescape-web/GLOSSARY.md`: web/map/marketing terms (may not exist yet; skip cleanly if absent)
 
 Also skim `../vescape/docs/adr/` and `../vescape-server/docs/adr/` titles when a definition conflict looks like an architectural shift.
 

@@ -24,9 +24,9 @@ When work touches shared behavior, wire contracts, feature design, or domain lan
 - **Always use Bun**: `bun run sync`, `bun run sync:check`.
 - **Edit shared skills here**, never directly in a target repo's `.agents/skills/` copy.
 - **Sync to sibling repos**:
-  - `bun run sync` — copies every skill in `skills/` into `../vescape/.agents/skills/`, `../vescape-server/.agents/skills/`, and `../vescape-web/.agents/skills/`.
-  - `bun run sync -- --target vescape-server,vescape-web` — sync specific repos only.
-  - `bun run sync:check` — dry-run drift check (exits non-zero if any managed skill differs).
+  - `bun run sync`: copies every skill in `skills/` into `../vescape/.agents/skills/`, `../vescape-server/.agents/skills/`, and `../vescape-web/.agents/skills/`.
+  - `bun run sync -- --target vescape-server,vescape-web`: sync specific repos only.
+  - `bun run sync:check`: dry-run drift check (exits non-zero if any managed skill differs).
 - **Always commit after syncing**: commit in `vescape-home` first, then commit the synced `.agents/skills/` changes in each updated sibling repo (skip committing a sibling only if it has unrelated dirty/staged work or an in-progress feature branch, and report it).
 - **Repo-specific skills are never touched** by `sync` (`admin-ui`, `code-review`, `e2e`, `expo-module`, `wear`, `tdd`, `codebase-design`, `handoff`, etc. stay owned by their respective repos).
 - **Shared skills must stay repo-agnostic**: keep repo-specific conventions (area labels, starting directories, architecture rules, verification commands) in each repo's `AGENTS.md` and `docs/agents/issue-tracker.md`.
@@ -36,3 +36,8 @@ When work touches shared behavior, wire contracts, feature design, or domain lan
 
 - Clean kebab-case branch names (no `codex/`, `claude/`, `agent/` prefixes).
 - No `Co-Authored-By` or generated-with footers in commits.
+
+## Writing Style
+
+Never write em dashes: not in UI text, errors, logs, comments, docs, skills, release notes, commits,
+PRs, or issues. Use a comma, colon, period, or parentheses.

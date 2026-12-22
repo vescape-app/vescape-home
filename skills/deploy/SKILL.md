@@ -17,7 +17,7 @@ All three repos use **`dev`** as the default integration branch (`feature → de
 | ------------------- | --------- | -------------------------------------- | ------------------------------------------------------------------------------ |
 | `../vescape-server` | `dev`     | `dev → main` (Railway `API` & `Admin`) | Migrations run automatically on `API` boot                                     |
 | `../vescape-web`    | `dev`     | `dev → main` (Railway `Web`)           | Deploy **after** `vescape-server` when new API routes are used                 |
-| `../vescape`        | `dev`     | **Not deployed here**                  | App releases are separate — just remind the user not to forget the app release |
+| `../vescape`        | `dev`     | **Not deployed here**                  | App releases are separate, just remind the user not to forget the app release |
 
 ## 1. Detect mode and scope
 
@@ -113,7 +113,7 @@ Once approved, execute strictly in this order:
    - Smoke-check `https://vescape.app` and any new routes (`200`).
 6. **Merge `vescape` PR to `dev` (feature mode only, never release the app)**:
    - If a companion `vescape` PR is part of the feature and its CI is green, merge it into `dev`.
-   - **Never release the mobile app or merge `vescape` `dev → main`** — only remind the user at the end not to forget about the app release.
+   - **Never release the mobile app or merge `vescape` `dev → main`**: only remind the user at the end not to forget about the app release.
 
 ## 6. Failure & rollback
 
