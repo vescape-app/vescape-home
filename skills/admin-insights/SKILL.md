@@ -1,6 +1,6 @@
 ---
 name: admin-insights
-description: Read what Riders have synced to the Vescape server via the read-only Internal API — totals (Refloat versions, changed App Settings, popular tune values, most common Diagnostic Events) and one Account's synced rows (Boards, tunes, config revisions, diagnostics) — and explain how to set up access when no key is configured. Use when the user invokes `/admin-insights`, asks which settings, tunes, firmware versions or errors are common among Riders, or wants to look at a specific Rider's synced data.
+description: Read what Riders have synced to the Vescape server via the read-only Internal API — totals (Sync adoption and storage, Refloat versions, changed App Settings, popular tune values, most common Diagnostic Events) and one Account's synced rows (Boards, tunes, config revisions, diagnostics) — and explain how to set up access when no key is configured. Use when the user invokes `/admin-insights`, asks which settings, tunes, firmware versions or errors are common among Riders, or wants to look at a specific Rider's synced data.
 requires:
   bins: ['curl']
 ---
@@ -45,6 +45,7 @@ curl -fsS "$ADMIN/api/internal/insights?days=30" -H "Authorization: Bearer $KEY"
 ```
 
 - `accounts` — Accounts that have synced anything
+- `sync` — `registered` Accounts, `devices`, Accounts with `rides` and with `places` on the server, `rideMinutes` of telemetry, and `stored` bytes and Accounts per kind of data. The Rides and Places switches stay on the phone, so these count Accounts that hold such rows, not switches turned on
 - `versions` — live Boards per Refloat version; `null` when never reported
 - `settings` — App Settings off their default, by number of Accounts, with the chosen values
 - `tunes` — per Refloat version, each tune field's most common value, median, default, `changed` (Boards off the default) and `edits`
